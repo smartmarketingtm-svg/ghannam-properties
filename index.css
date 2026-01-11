@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* HSL Values */
+  --background: 36 27% 95%;      /* #F5F2ED Warm Beige */
+  --foreground: 0 0% 5%;         /* #0E0E0E Dark Charcoal */
+  
+  --primary: 0 0% 5%;            /* #0E0E0E Dark Charcoal */
+  --primary-foreground: 36 27% 95%; 
+  
+  --secondary: 42 47% 57%;       /* #C6A65D Soft Gold */
+  --secondary-foreground: 0 0% 5%;
+
+  --muted: 0 0% 55%;             /* #8C8C8C Muted Gray */
+  --muted-foreground: 0 0% 98%;
+
+  --accent: 42 47% 57%;
+  --accent-foreground: 0 0% 5%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 0 0% 85%;
+  --input: 0 0% 85%;
+  --ring: 42 47% 57%;
+
+  --radius: 0.5rem;
+  
+  --font-display: 'Cairo', sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: hsl(42 47% 57%);
+  }
+  .bg-gold {
+    background-color: hsl(42 47% 57%);
+  }
+  .border-gold {
+    border-color: hsl(42 47% 57%);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted) / 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--secondary));
+}
